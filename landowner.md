@@ -177,3 +177,42 @@ The module delivers the land and hiring functions of ChasiConnect through 14 pag
 1. `backend.md`, `AGENTS.md` and `design/DESIGN.md`, ChasiConnect front-end repository.
 2. Landowner controllers, services and data transfer objects, ChasiConnect back-end repository.
 3. ChasiConnect API documentation: https://cashiapi.thepixtech.com/api/docs
+
+## Appendix A: API to UI mapping (Landowner module)
+| Endpoint | Page | UI action | Role |
+|---|---|---|---|
+| POST /landowner-profiles | /landowner/profile/new | Create form | Landowner |
+| GET /landowner-profiles | /admin/landowners | Paginated table | Admin |
+| GET /landowner-profiles/me | /landowner/profile | View profile | Landowner |
+| PATCH /landowner-profiles/:id | /landowner/profile | Edit form | Landowner |
+| POST /lands | /landowner/lands/new | Create form | Landowner |
+| GET /lands | /lands | Search, filters, pages | Farmer, Admin |
+| GET /lands/my | /landowner/lands | Own land table | Landowner |
+| GET /lands/:id | /lands/[id] | Land details | Any |
+| PATCH /lands/:id | /landowner/lands/[id] | Edit form | Landowner |
+| DELETE /lands/:id | /landowner/lands | Delete with confirmation | Landowner |
+| GET /lands/:id/projects | /landowner/lands/[id] | Project list | Landowner |
+| PATCH /lands/:id/availability | /landowner/lands | Availability control | Landowner |
+| POST /land-images | /landowner/lands/[id] | Upload photograph | Landowner |
+| GET /lands/:id/images | /lands/[id] | Gallery | Any |
+| PATCH /land-images/:id | /landowner/lands/[id] | Replace photograph | Landowner |
+| DELETE /land-images/:id | /landowner/lands/[id] | Delete with confirmation | Landowner |
+| POST /hiring-requests | /landowner/hiring/new | Send request | Landowner |
+| GET /hiring-requests | /landowner/hiring, /farmer/hiring | List with status filter | Landowner, Farmer |
+| GET /hiring-requests/:id | /landowner/hiring/[id], /farmer/hiring/[id] | Request details | Participant |
+| PATCH /hiring-requests/:id | /landowner/hiring/[id] | Edit form | Landowner |
+| DELETE /hiring-requests/:id | /landowner/hiring | Delete with confirmation | Landowner |
+| PATCH /hiring-requests/:id/respond | /farmer/hiring, /farmer/hiring/[id] | Accept or reject | Farmer |
+| PATCH /hiring-requests/:id/cancel | /landowner/hiring | Cancel | Landowner |
+| PATCH /hiring-requests/:id/complete | /landowner/hiring | Mark complete | Landowner |
+
+## Appendix B: Course requirement plan (CSC4161)
+| Mandatory requirement | Plan for this module |
+|---|---|
+| Figma design and implementation from it | Confirm that Figma frames cover all 14 pages on desktop and mobile, with loading, empty and error states; note justified changes |
+| Consistent page design | Shared layout, tokens and components; a shared toast component is still required |
+| Form validation | Client rules as in Section 5; field messages; disabled submit; server 400 and 409 messages |
+| Proper use of hooks | Built-in hooks where needed; shared `useAuth` and `useDebounce`; no effects for derived values |
+| Rendering methods | SSR, CSR and Suspense as in Section 4; SSG is provided by the landing page (Member 1) |
+| Optimization | `next/image`, `next/font`, `next/dynamic`, pagination, debounced search, caching, metadata; measured before and after |
+| UI for all APIs | Appendix A |
