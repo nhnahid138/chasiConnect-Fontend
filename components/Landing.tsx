@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import * as THREE from 'three';
 import Link from 'next/link';
+import Image from 'next/image';
 
 type V3 = [number, number, number];
 type Row = number[];
@@ -11,15 +12,19 @@ const css = `
 @media(prefers-color-scheme:dark){.cc{color-scheme:dark;--sky:#0f2430;--card:#183026;--ink:#eaf6e4;--go:#2f5d2b;--shade:#0008}}
 .cc{background:var(--sky);color:var(--ink);font-family:'Baloo 2',system-ui,sans-serif}
 .cc canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-.cc header{position:fixed;top:0;left:0;right:0;padding:calc(14px + env(safe-area-inset-top,0px)) 5vw;font-weight:800;font-size:1.3rem;z-index:2}
+.cc header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(8px + env(safe-area-inset-top,0px)) 5vw;font-weight:800;font-size:1.1rem;z-index:5}.cc header img{width:76px;height:50px;object-fit:contain}.cc header .brand{display:flex;align-items:center;gap:10px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);text-decoration:none;box-shadow:none;backdrop-filter:none}.cc header .brand:hover{transform:none;background:transparent;box-shadow:none}.cc header nav{display:flex;align-items:center;gap:10px}.cc header nav a{margin:0;padding:9px 18px}.cc header nav a:first-child{background:color-mix(in srgb,var(--go) 36%,transparent);color:var(--ink)}
 .cc main{position:relative;z-index:1;display:flex;flex-direction:column}
 .cc section{min-height:100vh;display:flex;align-items:center;padding:0 5vw}
-.c{max-width:390px;background:var(--card);padding:25px 28px;border-radius:28px;border-top:6px solid var(--go);box-shadow:0 14px 30px var(--shade),inset 0 -5px 10px #0000000f,inset 0 4px 8px #ffffff30;backdrop-filter:blur(10px)}
-.cc h1,.cc h2{margin:0 0 14px;line-height:1.15;font-weight:800;color:white;background:var(--go);padding:13px 16px;border-radius:28px}.cc h1{font-size:2.25rem}.cc h2{font-size:1.65rem}
-.cc p{margin:0;font-size:1.04rem;line-height:1.55}.cc ul{margin:14px 0 0;padding-left:24px;list-style:disc}.cc li{padding:4px 0 4px 3px;line-height:1.45}.cc li::marker{color:var(--go);font-size:1.15em}
+.c{position:relative;isolation:isolate;overflow:hidden;max-width:390px;background:color-mix(in srgb,var(--card) 48%,transparent);padding:25px 28px;border:1px solid color-mix(in srgb,var(--card) 72%,transparent);border-top:6px solid var(--go);border-radius:28px;box-shadow:0 14px 30px var(--shade),inset 0 -5px 10px #0000000f,inset 0 4px 8px #ffffff30;backdrop-filter:blur(24px) saturate(1.45);-webkit-backdrop-filter:blur(24px) saturate(1.45);transition:transform .28s ease,box-shadow .28s ease,background-color .28s ease,border-color .28s ease}
+.c::before{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(135deg,#ffffff55,transparent 42%,#ffffff12);pointer-events:none}
+.c:hover,.c:focus-within{transform:translateY(-5px);background:color-mix(in srgb,var(--card) 58%,transparent);border-color:color-mix(in srgb,var(--card) 92%,transparent);box-shadow:0 22px 42px var(--shade),inset 0 -5px 10px #0000000f,inset 0 4px 12px #ffffff50}
+.c:active{transform:translateY(-2px) scale(.995)}
+.cc h1,.cc h2{margin:0 0 14px;line-height:1.15;font-weight:800;color:white;background:transparent;padding:0;border-radius:0}.cc h1{font-size:2.25rem}.cc h2{font-size:1.65rem}
+.cc p{margin:0;font-size:1.04rem;line-height:1.55}.cc ul{margin:14px 0 0;padding-left:24px;list-style:disc}.cc li{padding:4px 0 4px 3px;line-height:1.45}.cc li::marker{color:white;font-size:1.15em}
 .cc a{display:inline-block;margin:16px 8px 0 0;padding:10px 20px;border-radius:99px;border:1px solid color-mix(in srgb,var(--card) 70%,transparent);background:color-mix(in srgb,var(--go) 70%,transparent);color:white;text-decoration:none;font-weight:800;box-shadow:0 8px 16px var(--shade),inset 0 1px 2px #ffffff80;backdrop-filter:blur(10px)}
 .cc a:hover{background:color-mix(in srgb,var(--go) 85%,transparent);box-shadow:0 10px 20px var(--shade),inset 0 1px 2px #ffffff80;transform:translateY(-1px)}
-@media(max-width:700px){.cc section{align-items:flex-end;padding-bottom:6vh}.c{max-width:none;width:100%}.cc h1{font-size:1.9rem}}
+@media(max-width:700px){.cc header{padding-right:4vw;padding-left:4vw;font-size:.95rem}.cc header img{width:54px;height:36px}.cc header .brand{gap:4px}.cc header nav{gap:6px}.cc header nav a{padding:8px 12px}.cc section{align-items:flex-end;padding-bottom:6vh}.c{max-width:none;width:100%}.cc h1{font-size:1.9rem}}
+@media(prefers-reduced-motion:reduce){.c{transition:none}.c:hover,.c:focus-within,.c:active{transform:none}}
 `;
 
 export default function Landing() {
@@ -205,15 +210,15 @@ return()=>{cancelAnimationFrame(raf);removeEventListener('resize',size);removeEv
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" />
       <style>{css}</style>
       <canvas id="v" />
-      <header>ChasiConnect</header>
+      <header><Link href="/" className="brand"><Image src="/cashiconnect-logo.png" alt="" width={114} height={76} priority /><span>cashiConnect</span></Link><nav aria-label="Account"><Link href="/login">Log in</Link><Link href="/register">Register</Link></nav></header>
 <main>
-<section><div className="c"><h1>Grow your farm with a clear project plan</h1><p>ChasiConnect brings farmers, landowners and investors together to fund farming projects with a shared progress record.</p><ul><li>Build your farmer profile</li><li>Choose available land and describe your crop</li><li>Post updates and record your harvest</li></ul><Link href="/register">Create your account</Link><Link href="/login">Log in</Link></div></section>
+<section><div className="c"><h1>Grow your farm with a clear project plan</h1><p>cashiConnect brings farmers, landowners and investors together to fund farming projects with a shared progress record.</p><ul><li>Build your farmer profile</li><li>Choose available land and describe your crop</li><li>Post updates and record your harvest</li></ul><Link href="/register">Create your account</Link><Link href="/login">Log in</Link></div></section>
 <section><div className="c"><h2>Start with your farmer profile</h2><p>Add your farming experience, specialization and address. Your profile is reviewed by an administrator before you can create a project.</p><ul><li>One profile for each farmer account</li><li>Keep your farming details up to date</li><li>Project creation depends on profile setup</li></ul></div></section>
 <section><div className="c"><h2>Choose available land</h2><p>Browse land listings and select an available plot for your farming project.</p><ul><li>Review location, soil and land details</li><li>New projects must be linked to land</li><li>Selected land is reserved when the project is created</li></ul></div></section>
 <section><div className="c"><h2>Submit a crop project</h2><p>Describe the crop, explain the plan, set the funding target and add the project dates.</p><ul><li>Projects are submitted as pending</li><li>An administrator approves or rejects them</li><li>Investors can browse approved or active projects</li></ul></div></section>
 <section><div className="c"><h2>Share progress as the crop grows</h2><p>Keep a project timeline with dated milestones, progress and expense updates.</p><ul><li>Record progress from 0 to 100 percent</li><li>Add a milestone and project update</li><li>Investors can follow the project timeline</li></ul></div></section>
 <section><div className="c"><h2>Record the harvest</h2><p>When the crop is ready, add harvest quantity, unit, amount sold and sale price details.</p><ul><li>Keep individual harvest records</li><li>View totals in the project harvest summary</li><li>Share clear records with project participants</li></ul></div></section>
-<section><div className="c"><h2>Track funding and returns</h2><p>Investments and payments follow review steps. Payment is only confirmed after an administrator marks it successful.</p><ul><li>See project funding progress</li><li>Returns are distributed by an administrator</li><li>Investment returns are not guaranteed</li></ul><Link href="/register">Join ChasiConnect</Link><Link href="/login">Log in</Link></div></section>
+<section><div className="c"><h2>Track funding and returns</h2><p>Investments and payments follow review steps. Payment is only confirmed after an administrator marks it successful.</p><ul><li>See project funding progress</li><li>Returns are distributed by an administrator</li><li>Investment returns are not guaranteed</li></ul><Link href="/register">Join cashiConnect</Link><Link href="/login">Log in</Link></div></section>
 </main>
     </div>
   );

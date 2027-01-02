@@ -10,7 +10,7 @@ export default async function NewFarmerProfilePage() {
     <AuthenticatedShell role="farmer">
       <PageHeader
         title="Create your farmer profile"
-        subtitle="Share your farming experience so you can prepare projects on ChasiConnect."
+        subtitle="Share your farming experience so you can prepare projects on cashiConnect."
       />
       <ProfileForm />
     </AuthenticatedShell>

@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode, type ButtonHTMLAttributes, type InputHTMLAttributes, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
-import { Bell, User, Menu, Leaf, ChevronRight, LogOut, type LucideIcon } from "lucide-react";
+import { Bell, User, Menu, ChevronRight, LogOut, type LucideIcon } from "lucide-react";
 import { NAV, type Role } from "@/lib/nav";
 
 const clay = "rounded-3xl bg-card shadow-clay";
@@ -13,11 +14,11 @@ export function AppShell({ role, onLogout, children }: { role: Role; onLogout?: 
   return (
     <div className="min-h-screen md:flex">
       <header className="flex items-center justify-between bg-forest p-4 text-card md:hidden">
-        <b className="flex gap-2"><Leaf className="text-lime" />ChasiConnect</b>
+        <b className="flex items-center gap-2"><Image src="/cashiconnect-logo.png" alt="" width={60} height={40} className="h-10 w-[60px] object-contain" />cashiConnect</b>
         <button aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><Menu /></button>
       </header>
       <aside className={`${open ? "flex" : "hidden"} w-full flex-col gap-1 bg-forest p-4 text-card shadow-clay md:flex md:w-[260px] md:shrink-0 md:rounded-r-3xl`}>
-        <div className="mb-4 hidden items-center gap-2 text-xl font-bold md:flex"><Leaf className="size-8 text-lime" />ChasiConnect</div>
+        <div className="mb-4 hidden items-center gap-2 text-xl font-bold md:flex"><Image src="/cashiconnect-logo.png" alt="" width={84} height={56} className="h-14 w-[84px] object-contain" />cashiConnect</div>
         {NAV[role].map((i) => (
           <Link key={i.href} href={i.href} onClick={() => setOpen(false)}
             className={`flex items-center justify-between rounded-full px-4 py-2.5 font-semibold ${path === i.href ? "bg-lime text-deep shadow-clay" : ""}`}>
