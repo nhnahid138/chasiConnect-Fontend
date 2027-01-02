@@ -1,4 +1,4 @@
-# CashiConnect Backend Guide for the Next.js Frontend
+# cashiConnect Backend Guide for the Next.js Frontend
 
 This document describes the NestJS backend that currently exists in this repository. Treat the routes and DTOs below as the source of truth when building the frontend. Do not assume that an endpoint exists just because it appears in an older feature list.
 

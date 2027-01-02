@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -127,6 +128,7 @@ function Scene() {
 const css = `
 .au{--sky:#efebd8;--card:#f8f5e9;--ink:#1c2b1a;--go:#2f5d2b;--field:#cde77f;--w:170px;--gap:80px;--hx:52px;--hy:-74px;--cs:.6;min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-y:auto;background:linear-gradient(var(--sky) 72%,var(--field) 72%);color:var(--ink);font-family:'Baloo 2',system-ui,sans-serif}
 .stage{position:relative;width:100%;min-height:100vh;min-height:100dvh;display:flex}
+.auth-brand{position:absolute;z-index:5;top:12px;left:20px;width:170px;height:114px}.auth-brand img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 10px #16351f24)}
 .au form{position:relative;z-index:2;flex:1;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,420px);justify-content:center;align-content:center;gap:16px;padding:32px calc(var(--w) + 24px);background:radial-gradient(130% 32% at 50% 108%,var(--field) 60%,#0000 61%),radial-gradient(60% 40% at 85% 8%,#ffc21f33,#0000),var(--card);transform-origin:50% 100%;animation:pop .5s 2.15s cubic-bezier(.2,1,.3,1) both}
 .au h1{margin:0;font-size:clamp(2rem,5vw,3rem);line-height:1.1;color:var(--go)}.au p{margin:-8px 0 4px;font-size:1.05rem;opacity:.8}
 .tabs{display:flex;gap:6px}
@@ -165,7 +167,7 @@ const css = `
 @keyframes pop{from{opacity:0;transform:translateY(-40px) scale(.05);border-radius:40px}}@keyframes gone{to{opacity:0;visibility:hidden}}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes grin{50%{transform:scale(1.15,1.4)}}
-@media(max-width:700px){.au{--w:100px;--gap:50px;--hx:33px;--hy:-33px;--cs:.45}.au form{padding:24px 20px 200px;gap:12px}}
+@media(max-width:700px){.au{--w:100px;--gap:50px;--hx:33px;--hy:-33px;--cs:.45}.auth-brand{top:8px;left:8px;width:124px;height:83px}.au form{padding:24px 20px 200px;gap:12px}}
 @media(prefers-reduced-motion:reduce){.au *{animation:none!important}.coin,.case{display:none}}
 `;
 
@@ -212,9 +214,10 @@ export default function AuthPage({ mode: start = 'login', farmerSrc, investorSrc
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" />
       <style>{css}</style>
       <div className="stage">
+        <div className="auth-brand"><Image src="/cashiconnect-logo.png" alt="cashiConnect logo" width={255} height={170} priority /></div>
         <Scene />
         <form onSubmit={submit}>
-          <h1>{reg ? 'Join ChasiConnect' : 'Welcome back'}</h1>
+          <h1>{reg ? 'Join cashiConnect' : 'Welcome back'}</h1>
           <p>{reg ? 'Create an account to fund a field or list your farm.' : 'Log in to follow your crop projects.'}</p>
           <div className="tabs">
             <button type="button" aria-pressed={!reg} onClick={() => setMode('login')}>Log in</button>
